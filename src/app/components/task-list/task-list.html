@@ -1,0 +1,65 @@
+<div class="task-list-container">
+  <div class="list-header">
+    <h2 class="list-title">Tasks</h2>
+    <div class="list-controls">
+      <select [(ngModel)]="sortBy" (change)="onSortChange()" class="sort-select">
+        <option value="createdAt">Newest</option>
+        <option value="dueDate">Due Date</option>
+        <option value="priority">Priority</option>
+      </select>
+
+      <select [(ngModel)]="filterByStatus" (change)="onFilterChange()" class="filter-select">
+        <option value="">All Status</option>
+        <option value="todo">To Do</option>
+        <option value="in-progress">In Progress</option>
+        <option value="completed">Completed</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="filteredTasks.length === 0">
+    <div class="empty-icon">📋</div>
+    <h3 class="empty-title">No tasks found</h3>
+    <p class="empty-text">Create a new task to get started</p>
+  </div>
+
+  <!-- Task Items -->
+  <div class="task-items" *ngIf="filteredTasks.length > 0">
+    <div class="task-item" *ngFor="let task of filteredTasks" [ngClass]="'priority-' + task.priority">
+      <div class="task-checkbox">
+        <input
+          type="checkbox"
+          [checked]="task.status === 'completed'"
+          (change)="onStatusChange(task)"
+          class="checkbox"
+        />
+      </div>
+
+      <div class="task-content">
+        <div class="task-title-row">
+          <h3 class="task-title" [ngClass]="{ completed: task.status === 'completed' }">{{ task.title }}</h3>
+          <span class="task-status" [ngClass]="'status-' + task.status">{{ formatStatus(task.status) }}</span>
+        </div>
+        <p class="task-description" *ngIf="task.description">{{ task.description }}</p>
+        <div class="task-meta">
+          <span class="meta-item">
+            <span class="meta-icon">📅</span>
+            {{ formatDate(task.dueDate) }}
+          </span>
+          <span class="meta-item" [ngClass]="'priority-' + task.priority">
+            <span class="meta-icon">⚡</span>
+            {{ task.priority | titlecase }}
+          </span>
+          <span class="meta-item" *ngFor="let tag of task.tags" class="tag">{{ tag }}</span>
+        </div>
+      </div>
+
+      <div class="task-actions">
+        <button (click)="onEdit(task)" class="btn-action btn-edit" title="Edit">✏️</button>
+        <button (click)="onDelete(task.id)" class="btn-action btn-delete" title="Delete">🗑️</button>
+      </div>
+    </div>
+  </div>
+</div>
+

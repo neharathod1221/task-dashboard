@@ -1,0 +1,134 @@
+<div class="analytics-container">
+  <h2 class="analytics-title">Analytics & Overview</h2>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon total">📊</div>
+      <div class="stat-details">
+        <div class="stat-label">Total Tasks</div>
+        <div class="stat-value">{{ stats.total }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon completed">✓</div>
+      <div class="stat-details">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value">{{ stats.completed }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon progress">⏳</div>
+      <div class="stat-details">
+        <div class="stat-label">In Progress</div>
+        <div class="stat-value">{{ stats.inProgress }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pending">○</div>
+      <div class="stat-details">
+        <div class="stat-label">To Do</div>
+        <div class="stat-value">{{ stats.todo }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon urgent">⚡</div>
+      <div class="stat-details">
+        <div class="stat-label">High Priority</div>
+        <div class="stat-value">{{ stats.highPriority }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon rate">📈</div>
+      <div class="stat-details">
+        <div class="stat-label">Completion Rate</div>
+        <div class="stat-value">{{ stats.completionRate }}%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <div class="chart-container">
+      <h3 class="chart-title">Status Distribution</h3>
+      <div class="status-chart">
+        <div class="chart-bar">
+          <div class="bar-label">To Do</div>
+          <div class="bar-container">
+            <div
+              class="bar"
+              [style.width.%]="getPercentage(stats.todo, stats.total)"
+              style="background: #f59e0b"
+            ></div>
+          </div>
+          <div class="bar-value">{{ stats.todo }}</div>
+        </div>
+
+        <div class="chart-bar">
+          <div class="bar-label">In Progress</div>
+          <div class="bar-container">
+            <div
+              class="bar"
+              [style.width.%]="getPercentage(stats.inProgress, stats.total)"
+              style="background: #3b82f6"
+            ></div>
+          </div>
+          <div class="bar-value">{{ stats.inProgress }}</div>
+        </div>
+
+        <div class="chart-bar">
+          <div class="bar-label">Completed</div>
+          <div class="bar-container">
+            <div
+              class="bar"
+              [style.width.%]="getPercentage(stats.completed, stats.total)"
+              style="background: #10b981"
+            ></div>
+          </div>
+          <div class="bar-value">{{ stats.completed }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <h3 class="chart-title">Priority Breakdown</h3>
+      <div class="priority-chart">
+        <div class="priority-item">
+          <div class="priority-dot" style="background: #dc2626"></div>
+          <span class="priority-label">High</span>
+          <span class="priority-count">{{ highPriorityTasks }}</span>
+        </div>
+        <div class="priority-item">
+          <div class="priority-dot" style="background: #f59e0b"></div>
+          <span class="priority-label">Medium</span>
+          <span class="priority-count">{{ mediumPriorityTasks }}</span>
+        </div>
+        <div class="priority-item">
+          <div class="priority-dot" style="background: #10b981"></div>
+          <span class="priority-label">Low</span>
+          <span class="priority-count">{{ lowPriorityTasks }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-section">
+    <h3 class="progress-title">Overall Progress</h3>
+    <div class="progress-bar-container">
+      <div class="progress-bar-background">
+        <div
+          class="progress-bar-fill"
+          [style.width.%]="stats.completionRate"
+        ></div>
+      </div>
+      <div class="progress-text">{{ stats.completionRate }}% Complete</div>
+    </div>
+  </div>
+</div>
+

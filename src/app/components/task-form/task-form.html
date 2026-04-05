@@ -1,0 +1,85 @@
+<div class="task-form-container">
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+    <div class="form-header">
+      <h3 class="form-title">{{ isEditMode ? 'Edit Task' : 'Create New Task' }}</h3>
+      <button type="button" (click)="onCancel()" class="close-btn">×</button>
+    </div>
+
+    <div class="form-group">
+      <label for="title" class="form-label">Task Title *</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Enter task title"
+        class="form-input"
+      />
+      <span class="error" *ngIf="isFieldInvalid('title')">Title is required</span>
+    </div>
+
+    <div class="form-group">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        placeholder="Enter task description"
+        class="form-textarea"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group form-col-2">
+        <label for="priority" class="form-label">Priority *</label>
+        <select id="priority" formControlName="priority" class="form-select">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <div class="form-group form-col-2">
+        <label for="status" class="form-label">Status *</label>
+        <select id="status" formControlName="status" class="form-select">
+          <option value="todo">To Do</option>
+          <option value="in-progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate" class="form-label">Due Date *</label>
+      <input
+        id="dueDate"
+        type="date"
+        formControlName="dueDate"
+        class="form-input"
+      />
+      <span class="error" *ngIf="isFieldInvalid('dueDate')">Due date is required</span>
+    </div>
+
+    <div class="form-group">
+      <label for="tags" class="form-label">Tags (comma separated)</label>
+      <input
+        id="tags"
+        type="text"
+        formControlName="tags"
+        placeholder="e.g., urgent, design, backend"
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="onCancel()" class="btn-cancel">Cancel</button>
+      <button
+        type="submit"
+        [disabled]="!taskForm.valid"
+        class="btn-submit"
+      >
+        {{ isEditMode ? 'Update Task' : 'Create Task' }}
+      </button>
+    </div>
+  </form>
+</div>
+

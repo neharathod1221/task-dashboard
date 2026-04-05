@@ -1,0 +1,188 @@
+<div class="login-container">
+  <div class="login-card">
+
+    <div class="login-header">
+      <h1 class="login-title">Welcome Back</h1>
+      <p class="login-subtitle">Sign in to your account</p>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form #loginForm="ngForm" (ngSubmit)="login(loginForm)" class="login-form" novalidate>
+
+      <div class="form-error-summary" *ngIf="loginForm.invalid && formSubmitted">
+        Please fill in the highlighted fields correctly.
+      </div>
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          placeholder="you@example.com"
+          required
+          email
+          ngModel
+          #email="ngModel"
+          class="form-input"
+        />
+
+        <div class="field-error" *ngIf="email.invalid && (email.touched || formSubmitted)">
+          <span *ngIf="email.errors?.['required']">Email is required.</span>
+          <span *ngIf="email.errors?.['email']">Enter a valid email with @ character.</span>
+        </div>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+          minlength="6"
+          ngModel
+          #password="ngModel"
+          class="form-input"
+        />
+
+        <div class="field-error"
+        *ngIf="password.invalid && (password.touched || formSubmitted)">
+          <span *ngIf="password.errors?.['required']">Password is required.</span>
+          <span *ngIf="password.errors?.['minlength']">
+            Password must be at least 6 characters.
+          </span>
+        </div>
+      </div>
+
+      <button type="submit" class="login-button" [disabled]="loginForm.invalid">
+        Sign In
+      </button>
+
+    </form>
+
+    <!-- SIGNUP LINK -->
+    <div class="login-footer">
+      <p class="signup-text">
+        Don't have an account?
+        <button type="button"
+        class="signup-link-button"
+        (click)="openSignup()">
+          Create one
+        </button>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- SIGNUP MODAL -->
+  <div class="modal-overlay" *ngIf="isSignupOpen" (click)="closeSignup()">
+
+    <div class="signup-modal" (click)="$event.stopPropagation()">
+
+      <div class="signup-modal-header">
+        <h2>Register</h2>
+        <button type="button"
+        class="close-modal"
+        (click)="closeSignup()">×</button>
+      </div>
+
+      <form #signupForm="ngForm"
+      (ngSubmit)="signup(signupForm)"
+      class="login-form"
+      novalidate>
+
+        <!-- NAME -->
+        <div class="form-group">
+          <label for="name" class="form-label">Full Name</label>
+
+          <input
+            id="name"
+            type="text"
+            name="name"
+            placeholder="Enter your full name"
+            required
+            ngModel
+            #name="ngModel"
+            class="form-input"
+          />
+
+          <div class="field-error"
+          *ngIf="name.invalid && (name.touched || signupForm.submitted)">
+            <span *ngIf="name.errors?.['required']">Name is required.</span>
+          </div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+          <label for="signupEmail" class="form-label">Email Address</label>
+
+          <input
+            id="signupEmail"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            email
+            ngModel
+            #signupEmailModel="ngModel"
+            class="form-input"
+          />
+
+          <div class="field-error"
+          *ngIf="signupEmailModel.invalid && (signupEmailModel.touched || signupForm.submitted)">
+            <span *ngIf="signupEmailModel.errors?.['required']">
+              Email is required.
+            </span>
+            <span *ngIf="signupEmailModel.errors?.['email']">
+              Enter a valid email with @ character.
+            </span>
+          </div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+          <label for="signupPassword" class="form-label">Password</label>
+
+          <input
+            id="signupPassword"
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            required
+            minlength="6"
+            ngModel
+            #signupPassword="ngModel"
+            class="form-input"
+          />
+
+          <div class="field-error"
+          *ngIf="signupPassword.invalid && (signupPassword.touched || signupForm.submitted)">
+            <span *ngIf="signupPassword.errors?.['required']">
+              Password is required.
+            </span>
+            <span *ngIf="signupPassword.errors?.['minlength']">
+              Password must be at least 6 characters.
+            </span>
+          </div>
+        </div>
+
+        <button
+        type="submit"
+        class="login-button"
+        [disabled]="signupForm.invalid">
+          Register
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
